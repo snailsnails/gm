@@ -1,233 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Snail's Nails</title>
-<style>
-:root{
-    --sage:#A8C3A0;
-    --light-sage:#DCEAD8;
-    --blush:#F9D5D3;
-    --rose:#E8A4A8;
-    --cream:#FFFBF7;
-    --text:#4F5B4F;
-}
-*{
-    box-sizing:border-box;
-}
-body{
-    margin:0;
-    font-family: "Trebuchet MS", sans-serif;
-    background:var(--cream);
-    color:var(--text);
-    line-height:1.6;
-}
-header{
-    background:linear-gradient(
-        135deg,
-        var(--sage),
-        var(--blush)
-    );
-    text-align:center;
-    color:white;
-    padding:80px 20px;
-}
-header h1{
-    font-size:3rem;
-    margin:0;
-}
-header p{
-    font-size:1.2rem;
-}
-.btn{
-    display:inline-block;
-    margin-top:20px;
-    background:white;
-    color:var(--sage);
-    padding:12px 24px;
-    border-radius:12px;
-    text-decoration:none;
-    font-weight:bold;
-}
-.btn:hover{
-    background:var(--light-sage);
-}
-section{
-    max-width:1100px;
-    margin:auto;
-    padding:60px 20px;
-}
-h2{
-    color:var(--sage);
-    text-align:center;
-    margin-bottom:30px;
-}
-.services{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-.card{
-    background:white;
-    border-radius:18px;
-    padding:25px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
-    transition:.3s;
-}
-.card:hover{
-    transform:translateY(-5px);
-}
-.gallery{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:15px;
-}
-.gallery img{
-    width:100%;
-    height:300px;
-    object-fit:cover;
-    border-radius:20px;
-    box-shadow:0 4px 12px rgba(0,0,0,.1);
-}
-/* Upload Placeholder */
-.upload-note{
-    text-align:center;
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    margin-top:20px;
-}
-/* Form */
-.request-form{
-    background:white;
-    max-width:700px;
-    margin:auto;
-    padding:30px;
-    border-radius:20px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
-}
-.request-form input,
-.request-form textarea{
-    width:100%;
-    padding:12px;
-    border:1px solid #d9d9d9;
-    border-radius:10px;
-    margin-bottom:15px;
-}
-.request-form button{
-    background:var(--rose);
-    color:white;
-    border:none;
-    padding:12px 20px;
-    border-radius:10px;
-    cursor:pointer;
-}
-.request-form button:hover{
-    background:#d98f95;
-}
-footer{
-    background:var(--light-sage);
-    text-align:center;
-    padding:30px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7eee8">
+  <meta name="description" content="Order a custom nail set from Snail's Nails. Tell us your style, size, and design ideas.">
+  <title>Order a Custom Set | Snail's Nails</title>
+  <style>
+    :root {
+      --ink: #403632;
+      --muted: #766963;
+      --cream: #fffaf6;
+      --paper: #ffffff;
+      --rose: #bd727b;
+      --rose-dark: #98515b;
+      --sage: #788b72;
+      --line: #eadfd8;
+      --soft-rose: #f5e7e5;
+      --soft-sage: #edf0e9;
+      --shadow: 0 18px 50px rgba(67, 48, 41, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 1160px;
+      margin: auto;
+      padding: 20px 28px;
+    }
+    .brand {
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .brand span { color: var(--rose); }
+    .top-link {
+      color: var(--rose-dark);
+      font-size: .94rem;
+      font-weight: bold;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    .hero {
+      overflow: hidden;
+      position: relative;
+      padding: 74px 24px 82px;
+      background: linear-gradient(120deg, #f3e5e2, #f8f2e9 65%, #e8ede3);
+      text-align: center;
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      color: rgba(189, 114, 123, .16);
+      font-size: 100px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero::before { content: "✿"; left: 8%; top: 20px; transform: rotate(-18deg); }
+    .hero::after { content: "✧"; right: 9%; bottom: 12px; font-size: 120px; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--rose-dark);
+      font-size: .76rem;
+      font-weight: bold;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+    h1 {
+      max-width: 750px;
+      margin: 0 auto 15px;
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+    }
+    .hero-copy {
+      max-width: 560px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .hero-note {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 8px 15px;
+      border: 1px solid rgba(189,114,123,.25);
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      color: var(--rose-dark);
+      font-size: .88rem;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      align-items: start;
+      gap: 28px;
+      max-width: 1080px;
+      margin: 56px auto 80px;
+      padding: 0 24px;
+    }
+    .form-card, .info-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .form-card { padding: clamp(24px, 5vw, 48px); }
+    .form-heading { margin-bottom: 30px; }
+    .form-heading h2 { margin: 0 0 6px; font-size: 2rem; font-weight: 500; }
+    .form-heading p { margin: 0; color: var(--muted); }
+    fieldset { margin: 0 0 28px; padding: 0; border: 0; }
+    legend {
+      width: 100%;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--sage);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 16px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label, .group-label { display: block; margin-bottom: 6px; font-size: .9rem; font-weight: bold; }
+    .optional { color: var(--muted); font-size: .82rem; font-weight: normal; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid #dcd0ca;
+      border-radius: 10px;
+      background: #fffdfb;
+      color: var(--ink);
+      font: inherit;
+    }
+    textarea { min-height: 126px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(189,114,123,.2);
+      border-color: var(--rose);
+    }
+    .hint { margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; }
+    .check-row input { flex: 0 0 auto; width: 18px; min-height: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--rose); }
+    .check-row label { margin: 0; font-weight: normal; }
+    .submit-button {
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--rose);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: background .2s, transform .2s;
+    }
+    .submit-button:hover { background: var(--rose-dark); transform: translateY(-1px); }
+    .privacy-note { margin: 12px 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
+    aside { display: grid; gap: 18px; }
+    .info-card { padding: 24px; box-shadow: 0 10px 28px rgba(67,48,41,.05); }
+    .info-card h3 { margin: 0 0 9px; font-size: 1.3rem; font-weight: 500; }
+    .info-card p, .info-card li { color: var(--muted); font-size: .92rem; }
+    .info-card p { margin: 0; }
+    .info-card ul { margin: 10px 0 0; padding-left: 20px; }
+    .info-card li + li { margin-top: 7px; }
+    .side-icon { margin-bottom: 9px; font-size: 1.45rem; }
+    .price-tag { display: inline-block; margin-top: 12px; padding: 5px 10px; border-radius: 999px; background: var(--soft-sage); color: #53624f; font-size: .82rem; font-weight: bold; }
+    footer { padding: 28px 20px; background: #f0e9e3; color: var(--muted); text-align: center; font-size: .88rem; }
+    footer strong { color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
+
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; max-width: 680px; margin-top: 36px; }
+      aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .topbar { padding: 16px 20px; }
+      .hero { padding: 60px 20px; }
+      .hero::before { left: -10px; font-size: 70px; }
+      .hero::after { right: 0; font-size: 85px; }
+      main { padding: 0 14px; }
+      .fields, aside { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .form-card { padding: 24px 19px; }
+    }
+  </style>
 </head>
 <body>
-<header>
-    <h1>🐌 Snail's Nails 💅</h1>
-    <p>Custom Acrylic Sets • Nail Art • Handmade Beauty</p>
-    <a class="btn" href="[https://instagram.com/YOURUSERNAME](context:other?url=https%3A%2F%2Finstagram.com%2FYOURUSERNAME)">
-        Book on Instagram
-    </a>
-</header>
-<section>
-    <h2>About Snail's Nails</h2>
-    <p style="text-align:center;">
-        Welcome to Snail's Nails! I specialize in acrylic
-        nail enhancements, custom nail art, and unique
-        designs inspired by your style.
-    </p>
-</section>
-<section>
-    <h2>Services</h2>
-    <div class="services">
-        <div class="card">
-            <h3>Full Acrylic Set</h3>
-            <p>Starting at $50</p>
-        </div>
-        <div class="card">
-            <h3>Fill-In</h3>
-            <p>Starting at $35</p>
-        </div>
-        <div class="card">
-            <h3>Custom Nail Art</h3>
-            <p>Custom pricing based on complexity</p>
-        </div>
-    </div>
-</section>
-<section>
-    <h2>Gallery of My Creations</h2>
-    <div class="gallery">
-        <!-- Replace these with your photos -->
-        <img src="images/set1.jpg" alt="Nail Set">
-        <img src="images/set2.jpg" alt="Nail Set">
-        <img src="images/set3.jpg" alt="Nail Set">
-    </div>
-    <div class="upload-note">
-        <h3>📸 Add Your Nail Photos</h3>
-        <p>
-            Create a folder called
-            <strong>images</strong>
-            in your repository and upload your
-            photos there.
-            Example:
-        </p>
-        <code>
-        images/set1.jpg<br>
-        images/set2.jpg<br>
-        images/set3.jpg
-        </code>
-    </div>
-</section>
-<section>
-    <h2>Request a Custom Design</h2>
-    <div class="request-form">
-        <!-- Replace the action link later -->
-        <form action="[https://formspree.io/f/YOURFORMID](context:other?url=https%3A%2F%2Fformspree.io%2Ff%2FYOURFORMID)"
-              method="POST">
-            <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                required>
-            <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                required>
-            <textarea
-                name="design"
-                rows="6"
-                placeholder="Describe your dream nail design..."
-                required>
-            </textarea>
-            <button type="submit">
-                Submit Design Request
-            </button>
-        </form>
-    </div>
-</section>
-<section>
-    <h2>Contact</h2>
-    <p style="text-align:center;">
-        Instagram: @YOURUSERNAME
-        <br>
-        Email: your@email.com
-    </p>
-</section>
-<footer>
-    © 2026 Snail's Nails 🌿💅
-</footer>
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand" href="#top">Snail's <span>Nails</span> 🐌</a>
+    <a class="top-link" href="#order-form">Start your order <span aria-hidden="true">↓</span></a>
+  </nav>
+
+  <header class="hero" id="top">
+    <p class="eyebrow">Handmade with love</p>
+    <h1>Your next favorite<br>nail set starts here.</h1>
+    <p class="hero-copy">Share your ideas, choose your shape, and let's create a custom set that feels like you.</p>
+    <span class="hero-note">Custom press-ons &amp; nail art ✨</span>
+  </header>
+
+  <main>
+    <section class="form-card" id="order-form" aria-labelledby="form-title">
+      <div class="form-heading">
+        <p class="eyebrow">A few details, then the fun part</p>
+        <h2 id="form-title">Place an order request</h2>
+        <p>Tell me what you're dreaming of. I'll get back to you to confirm the design, price, and timing.</p>
+      </div>
+
+      <!-- Replace YOURFORMID with your Formspree form ID to receive order requests. -->
+      <form action="https://formspree.io/f/YOURFORMID" method="POST">
+        <input type="hidden" name="_subject" value="New Snail's Nails order request">
+
+        <fieldset>
+          <legend>1. Your details</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="optional">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number">
+            </div>
+            <div class="field">
+              <label for="date">Needed by <span class="optional">(optional)</span></label>
+              <input id="date" name="needed_by" type="date">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Your set</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="service">What would you like?</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Choose a service</option>
+                <option>Custom press-on set</option>
+                <option>Custom acrylic set</option>
+                <option>Nail art only</option>
+                <option>Not sure yet — let's chat</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quantity">Number of sets</label>
+              <select id="quantity" name="quantity" required>
+                <option value="1" selected>1 set</option>
+                <option value="2">2 sets</option>
+                <option value="3">3 sets</option>
+                <option value="4+">4 or more</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="shape">Nail shape</label>
+              <select id="shape" name="shape">
+                <option value="">Choose a shape</option>
+                <option>Almond</option>
+                <option>Coffin / ballerina</option>
+                <option>Square</option>
+                <option>Round</option>
+                <option>Stiletto</option>
+                <option>Surprise me</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="length">Nail length</label>
+              <select id="length" name="length">
+                <option value="">Choose a length</option>
+                <option>Extra short</option>
+                <option>Short</option>
+                <option>Medium</option>
+                <option>Long</option>
+                <option>Extra long</option>
+                <option>I'd like advice</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="design">Describe your design</label>
+              <textarea id="design" name="design" placeholder="Colors, theme, finish, special details — tell me everything!" required></textarea>
+              <p class="hint">The more details, the better. You can describe inspiration photos here and share them when we follow up.</p>
+            </div>
+            <div class="field full">
+              <label for="size">Sizing or measurements <span class="optional">(for press-ons, if known)</span></label>
+              <input id="size" name="nail_sizes" type="text" placeholder="e.g. thumb 2, index 5, middle 4, ring 5, pinky 9">
+            </div>
+            <div class="field full">
+              <label for="budget">Approximate budget <span class="optional">(optional)</span></label>
+              <select id="budget" name="budget">
+                <option value="">Choose a range</option>
+                <option>Under $40</option>
+                <option>$40–$60</option>
+                <option>$60–$80</option>
+                <option>$80+</option>
+                <option>I'd like a quote first</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <div class="check-row">
+            <input id="confirmation" name="understands_request" type="checkbox" value="yes" required>
+            <label for="confirmation">I understand this is an order request, and my order is confirmed only after we discuss the details and final price.</label>
+          </div>
+        </fieldset>
+
+        <button class="submit-button" type="submit">Send my order request <span aria-hidden="true">♡</span></button>
+        <p class="privacy-note">Your details will only be used to respond to your request.</p>
+      </form>
+    </section>
+
+    <aside aria-label="Order information">
+      <section class="info-card">
+        <div class="side-icon" aria-hidden="true">🌷</div>
+        <h3>How it works</h3>
+        <ul>
+          <li>Send your ideas using the form.</li>
+          <li>We'll confirm availability, sizing, and final pricing.</li>
+          <li>Your order starts once the details are agreed.</li>
+        </ul>
+      </section>
+      <section class="info-card">
+        <div class="side-icon" aria-hidden="true">💅</div>
+        <h3>Starting prices</h3>
+        <p>Every design is a little different. Final pricing depends on the style and details you choose.</p>
+        <span class="price-tag">Sets from $50</span>
+      </section>
+      <section class="info-card">
+        <div class="side-icon" aria-hidden="true">📏</div>
+        <h3>Press-on sizing</h3>
+        <p>If you don't know your sizes yet, no worries — select a sizing kit or ask for help when we reply.</p>
+      </section>
+      <section class="info-card">
+        <div class="side-icon" aria-hidden="true">💌</div>
+        <h3>Questions first?</h3>
+        <p>Send your question along with your design idea, and we'll figure it out together.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer><strong>Snail's Nails</strong> · Made with care, one set at a time 🐌</footer>
 </body>
 </html>
