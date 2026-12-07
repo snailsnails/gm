@@ -49,36 +49,17 @@
       text-decoration: none;
     }
     .brand span { color: var(--pink-dark); }
-    .header-link {
-      padding: 9px 16px;
-      border: 1px solid #d5dfcf;
-      border-radius: 999px;
-      color: var(--sage-dark);
-      font-size: .9rem;
-      font-weight: bold;
-      text-decoration: none;
-    }
-    .header-link:hover { background: var(--sage-light); }
     .hero {
       position: relative;
       overflow: hidden;
       padding: 76px 24px 80px;
-      background: linear-gradient(125deg, #e8efe3 0%, #fbefec 58%, #f7e1e2 100%);
+      background: var(--pink);
+      color: var(--sage-dark);
       text-align: center;
     }
-    .hero::before, .hero::after {
-      position: absolute;
-      color: rgba(145, 167, 138, .28);
-      content: "✿";
-      font-size: 100px;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .hero::before { top: 16px; left: 8%; transform: rotate(-15deg); }
-    .hero::after { right: 8%; bottom: 8px; color: rgba(231, 169, 172, .38); content: "✧"; font-size: 120px; }
     .eyebrow {
       margin: 0 0 10px;
-      color: var(--pink-dark);
+      color: var(--sage-dark);
       font-size: .76rem;
       font-weight: bold;
       letter-spacing: .18em;
@@ -88,6 +69,7 @@
     h1 {
       max-width: 760px;
       margin: 0 auto 15px;
+      color: var(--sage-dark);
       font-size: clamp(2.6rem, 7vw, 5rem);
       font-weight: 500;
       letter-spacing: -.045em;
@@ -96,17 +78,17 @@
     .hero-copy {
       max-width: 590px;
       margin: auto;
-      color: var(--muted);
+      color: var(--sage-dark);
       font-size: 1.08rem;
     }
     .hero-pill {
       display: inline-block;
       margin-top: 23px;
       padding: 7px 15px;
-      border: 1px solid rgba(169, 86, 99, .2);
+      border: 1px solid rgba(83, 105, 79, .35);
       border-radius: 999px;
-      background: rgba(255,255,255,.62);
-      color: var(--pink-dark);
+      background: rgba(255,255,255,.35);
+      color: var(--sage-dark);
       font-size: .86rem;
     }
     main {
@@ -217,10 +199,7 @@
     @media (max-width: 540px) {
       .site-header { padding: 15px 18px; }
       .brand { font-size: 1.2rem; }
-      .header-link { padding: 8px 11px; font-size: .82rem; }
       .hero { padding: 62px 18px; }
-      .hero::before { left: -12px; font-size: 72px; }
-      .hero::after { right: -3px; font-size: 88px; }
       main { padding: 0 14px; }
       .fields, aside { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
@@ -231,7 +210,6 @@
 <body>
   <nav class="site-header" aria-label="Main navigation">
     <a class="brand" href="#top">Snail's <span>Nails</span> 🐌</a>
-    <a class="header-link" href="#custom-order">Request a custom set ↓</a>
   </nav>
 
   <header class="hero" id="top">
@@ -261,8 +239,16 @@
               <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
             </div>
             <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" placeholder="Your Depop or Vinted username" required>
+            </div>
+            <div class="field full">
+              <label for="app">Which app?</label>
+              <select id="app" name="app" required>
+                <option value="" disabled selected>Select an app</option>
+                <option>Depop</option>
+                <option>Vinted</option>
+              </select>
             </div>
             <div class="field">
               <label for="phone">Phone <span class="optional">(optional)</span></label>
